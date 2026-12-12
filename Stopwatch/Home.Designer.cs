@@ -53,6 +53,7 @@
             timer1 = new System.Windows.Forms.Timer(components);
             timeType = new Label();
             modeDisplay = new Label();
+            dateLabel = new Label();
             daysGroup.SuspendLayout();
             SuspendLayout();
             // 
@@ -258,6 +259,8 @@
             rightButton.TabIndex = 7;
             rightButton.Text = "Start/Date";
             rightButton.UseVisualStyleBackColor = true;
+            rightButton.MouseDown += rightButton_MouseDown;
+            rightButton.MouseUp += rightButton_MouseUp;
             // 
             // timer1
             // 
@@ -285,11 +288,21 @@
             modeDisplay.TabIndex = 9;
             modeDisplay.Text = "Mode";
             // 
+            // dateLabel
+            // 
+            dateLabel.AutoSize = true;
+            dateLabel.Location = new Point(373, 183);
+            dateLabel.Name = "dateLabel";
+            dateLabel.Size = new Size(45, 20);
+            dateLabel.TabIndex = 10;
+            dateLabel.Text = "DATE";
+            // 
             // Home
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(459, 368);
+            Controls.Add(dateLabel);
             Controls.Add(modeDisplay);
             Controls.Add(timeType);
             Controls.Add(rightButton);
@@ -334,5 +347,6 @@
         private System.Windows.Forms.Timer timer1;
         private Label timeType;
         private Label modeDisplay;
+        private Label dateLabel;
     }
 }

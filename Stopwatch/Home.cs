@@ -2,6 +2,8 @@ namespace Stopwatch
 {
     public partial class Home : Form
     {
+        private bool isMouseDown = false;
+
         public Home()
         {
             InitializeComponent();
@@ -16,6 +18,7 @@ namespace Stopwatch
             thuBox.Visible = false;
             friBox.Visible = false;
             satBox.Visible = false;
+            dateLabel.Visible = false;
 
             switch (getDay)
             {
@@ -56,7 +59,27 @@ namespace Stopwatch
 
         private void timer1_Tick(object sender, EventArgs e)
         {
+            DateTime now = DateTime.Now;
             UpdateClockLabels();
+
+            if (isMouseDown == true)
+            {
+                string getMonth = DateTime.Now.ToString("MM");
+                string getDay = DateTime.Now.ToString("dd");
+
+                dateLabel.Visible = true;
+
+                hourMinuteDisplay.Text = getMonth;
+                secondsLabel.Text = getDay;
+                timeType.Visible = false;
+            }
+            else
+            {
+                dateLabel.Visible = false;
+                timeType.Visible = true;
+
+                UpdateClockLabels();
+            }
         }
 
         private void UpdateClockLabels()
@@ -78,6 +101,22 @@ namespace Stopwatch
 
             hourMinuteDisplay.Text = $"{getHour}:{getMinute}";
             secondsLabel.Text = getSecond;
+        }
+
+        private void rightButton_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                isMouseDown = true;
+            }
+        }
+
+        private void rightButton_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                isMouseDown = false;
+            }
         }
     }
 }
